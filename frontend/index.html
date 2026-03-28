@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNScope - DNS Tunnel Detection</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>DNScope</span>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#"><i class="fa-solid fa-list"></i> Logs</a>
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="status-indicator">
+                <span id="system-status-dot" class="dot"></span>
+                <span id="system-status-text">System Idle</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start
+                        Monitoring</button>
+                    <button id="stop-btn" class="btn btn-danger" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+                    <button id="reset-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate-right"></i> Reset
+                        Data</button>
+                    <button id="simulate-btn" class="btn btn-warning"><i class="fa-solid fa-bug"></i> Simulate
+                        Attack</button>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon-box blue"><i class="fa-solid fa-globe"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Queries</h3>
+                        <p id="total-queries">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-info">
+                        <h3>Suspicious</h3>
+                        <p id="suspicious-queries">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box green"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div class="stat-info">
+                        <h3>QPM</h3>
+                        <p id="qpm-value">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box purple"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Uptime</h3>
+                        <p id="uptime">00:00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Traffic Overview</h3>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Threat Distribution</h3>
+                    <canvas id="threatChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Logs Section -->
+            <div class="logs-section">
+                <h3>Recent Alerts</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th style="width: 30%;">Domain</th>
+                                <th>Status</th>
+                                <th>Reason</th>
+                                <th>Entropy</th>
+                                <th>Score</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            <!-- Logs will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Query Details</h2>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <strong>Timestamp:</strong> <span id="modal-time"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Domain:</strong> <span id="modal-domain" class="code-font"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Source IP:</strong> <span id="modal-src"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Destination IP:</strong> <span id="modal-dst"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Query Type:</strong> <span id="modal-type"></span>
+                </div>
+                <hr>
+                <div class="detail-row">
+                    <strong>Status:</strong> <span id="modal-status"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Risk Score:</strong> <span id="modal-score"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Entropy:</strong> <span id="modal-entropy"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Reason:</strong> <span id="modal-reason"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>

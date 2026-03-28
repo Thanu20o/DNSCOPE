@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNScope - DNS Tunnel Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>DNScope</span>
+            </div>
+            <nav>
+                <a href="#" id="nav-dashboard" class="active" onclick="switchView('dashboard')"><i
+                        class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#" id="nav-logs" onclick="switchView('logs')"><i class="fa-solid fa-list"></i> Live Logs</a>
+                <a href="#" id="nav-settings" onclick="switchView('settings')"><i class="fa-solid fa-gear"></i>
+                    Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span id="system-status-dot" class="dot"></span>
+                    <span id="system-status-text">System Active</span>
+                </div>
+                <div class="control-buttons">
+                    <button id="start-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i>
+                        Start</button>
+                    <button id="stop-btn" class="btn btn-danger btn-sm" disabled><i class="fa-solid fa-stop"></i>
+                        Stop</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button id="simulate-btn" class="btn btn-warning"><i class="fa-solid fa-bug"></i> Simulate
+                        Attack</button>
+                    <button id="reset-btn" class="btn btn-danger-outline"><i class="fa-solid fa-rotate-right"></i>
+                        Reset Data</button>
+                    <button id="export-html-btn" class="btn btn-primary"><i class="fa-solid fa-file-code"></i> Export
+                        HTML Report</button>
+                    <button id="export-btn" class="btn btn-primary-outline"><i class="fa-solid fa-file-lines"></i>
+                        Export
+                        TXT Report</button>
+                    <button id="screenshot-btn" class="btn btn-secondary-outline"><i class="fa-solid fa-camera"></i>
+                        Screenshot</button>
+                    <button id="upload-btn" class="btn btn-secondary-outline"><i class="fa-solid fa-cloud-arrow-up"></i>
+                        Upload PCAP</button>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box teal"><i class="fa-solid fa-globe"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Queries</h3>
+                            <p id="total-queries">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box blue"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="stat-info">
+                            <h3>Current QPM</h3>
+                            <p id="qpm-value">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3>Suspicious</h3>
+                            <p id="suspicious-queries">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box orange"><i class="fa-solid fa-ban"></i></div>
+                        <div class="stat-info">
+                            <h3>NXDOMAIN</h3>
+                            <p id="nxdomain-count">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-container">
+                    <div class="chart-box large">
+                        <h3>Traffic Volume</h3>
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                    <div class="chart-box medium">
+                        <h3>Risk Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                        <div class="legend">
+                            <span><span class="dot teal"></span> Low</span>
+                            <span><span class="dot orange"></span> Medium</span>
+                            <span><span class="dot red"></span> High</span>
+                        </div>
+                    </div>
+                    <div class="chart-box medium">
+                        <h3>Query Types</h3>
+                        <canvas id="queryTypesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Alerts Footer -->
+                <div class="recent-alerts">
+                    <h3>Recent Security Alerts</h3>
+                    <div id="recent-alerts-list">
+                        <!-- Alerts injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Logs View -->
+            <div id="logs-view" class="view-section" style="display: none;">
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label>Traffic Direction</label>
+                        <select class="form-select" id="direction-filter" onchange="applyFilters()">
+                            <option value="all">All Traffic</option>
+                            <option value="outbound">Outbound Only</option>
+                            <option value="inbound">Inbound Only</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Behavior</label>
+                        <select class="form-select" id="behavior-filter" onchange="applyFilters()">
+                            <option value="all">All Behaviors</option>
+                            <option value="high_entropy">High Entropy</option>
+                            <option value="suspicious">Suspicious</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Protocol</label>
+                        <select class="form-select" id="protocol-filter" onchange="applyFilters()">
+                            <option value="all">All Protocols</option>
+                            <option value="udp">UDP</option>
+                            <option value="tcp">TCP</option>
+                        </select>
+                    </div>
+                    <div class="filter-group search">
+                        <label>Search</label>
+                        <input type="text" placeholder="IP, Domain..." class="form-input" id="search-filter"
+                            onkeyup="applyFilters()">
+                    </div>
+                    <button class="btn btn-purple" onclick="resetFilters()">Reset</button>
+                </div>
+
+                <div class="logs-header-actions">
+                    <h3>Live DNS Traffic Logs</h3>
+                    <div class="pill-filters">
+                        <button class="pill active" onclick="setLogFilter('all')">All</button>
+                        <button class="pill" onclick="setLogFilter('suspicious')">Suspicious</button>
+                        <button class="pill" onclick="setLogFilter('high_entropy')">High Entropy</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Type</th>
+                                <th>Query</th>
+                                <th>Entropy</th>
+                                <th>Score</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            <!-- Logs injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view-section" style="display: none;">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Risk Thresholds</h3>
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label>High Entropy Threshold</label>
+                                <span id="entropy-val">4.1</span>
+                            </div>
+                            <input type="range" min="1" max="8" step="0.1" value="4.1" class="slider"
+                                oninput="updateSlider('entropy-val', this.value)">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label>Long Query Threshold</label>
+                                <span id="length-val">50</span>
+                            </div>
+                            <input type="range" min="10" max="200" value="50" class="slider"
+                                oninput="updateSlider('length-val', this.value)">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label>High QPM Threshold</label>
+                                <span id="qpm-val">100</span>
+                            </div>
+                            <input type="range" min="10" max="1000" value="100" class="slider"
+                                oninput="updateSlider('qpm-val', this.value)">
+                        </div>
+                        <button class="btn btn-teal mt-4">Save Thresholds</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Domain Management</h3>
+                        <div class="tabs">
+                            <button class="tab active" onclick="switchListType('whitelist', this)">Whitelist</button>
+                            <button class="tab" onclick="switchListType('blacklist', this)">Blacklist</button>
+                        </div>
+                        <div class="input-group mt-4">
+                            <input type="text" placeholder="example.com" class="form-input">
+                            <button class="btn btn-purple" onclick="addDomain()">Add</button>
+                        </div>
+                        <div class="domain-list mt-4">
+                            <!-- List items would go here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Popup Alert Container -->
+    <div id="popup-container"></div>
+
+    <!-- Log Details Modal -->
+    <div id="log-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log Details</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="log-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

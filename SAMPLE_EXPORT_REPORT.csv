@@ -1,0 +1,43 @@
+=== DNScope DNS Tunnel Detection Report ===
+Generated: 12/04/2024, 11:40:00 AM
+
+=== SUMMARY STATISTICS ===
+Total Queries,150
+Suspicious Queries,12
+NXDOMAIN Count,5
+Current QPM,45
+Threat Detection Rate,8.00%
+
+=== QUERY TYPES DISTRIBUTION ===
+Type,Count
+A,85
+AAAA,30
+TXT,15
+MX,10
+CNAME,10
+
+=== TOP QUERIED DOMAINS ===
+Domain,Query Count
+"google.com",25
+"facebook.com",18
+"cloudflare.com",15
+"github.com",12
+"stackoverflow.com",10
+
+=== DETAILED DNS TRAFFIC LOGS ===
+ID,Timestamp,Source IP,Destination IP,Query Type,Domain,Status,Entropy,Risk Score,Detection Reason
+1,11:35:22,192.168.1.100,8.8.8.8,A,"google.com",Safe,2.5,0,"Normal Traffic"
+2,11:35:23,192.168.1.100,8.8.8.8,TXT,"verylongsubdomainwithrandomcharactersxyz123456789.tunnel.com",Suspicious,4.8,85,"High Entropy (4.80), Long Query (63 chars)"
+3,11:35:24,192.168.1.105,1.1.1.1,A,"facebook.com",Safe,2.3,0,"Normal Traffic"
+4,11:35:25,192.168.1.105,8.8.8.8,TXT,"a83921839128391283912839.malicious.net",Suspicious,4.5,80,"High Entropy (4.50), Long Query (52 chars)"
+5,11:35:26,192.168.1.100,8.8.8.8,A,"cloudflare.com",Safe,2.8,0,"Normal Traffic"
+
+=== SUSPICIOUS QUERIES SUMMARY ===
+ID,Timestamp,Domain,Entropy,Risk Score,Reason
+2,11:35:23,"verylongsubdomainwithrandomcharactersxyz123456789.tunnel.com",4.8,85,"High Entropy (4.80), Long Query (63 chars)"
+4,11:35:25,"a83921839128391283912839.malicious.net",4.5,80,"High Entropy (4.50), Long Query (52 chars)"
+7,11:35:30,"exfiltration.data.stealing.system.critical.info.org",4.2,75,"High Entropy (4.20), Long Query (58 chars)"
+
+=== END OF REPORT ===
+DNScope v1.0 - DNS Tunnel Detection System
+Report contains 150 total entries, 12 suspicious

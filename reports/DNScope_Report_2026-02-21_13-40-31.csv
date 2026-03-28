@@ -1,0 +1,115 @@
+================================================================================
+                    DNScope DNS Tunnel Detection Report
+                         Professional Security Analysis
+================================================================================
+Report Generated: 21/2/2026, 1:40:31 pm
+Analysis Period: Real-time Monitoring
+Report Type: Comprehensive DNS Traffic Analysis
+================================================================================
+
+=== EXECUTIVE SUMMARY ===
+Overall Risk Level:,HIGH
+Total DNS Queries Analyzed:,31
+Suspicious Activities Detected:,4
+Threat Detection Rate:,12.90%
+Failed DNS Lookups (NXDOMAIN):,0
+Current Query Rate (QPM):,21
+
+=== RISK ASSESSMENT ===
+Risk Category,Count,Percentage
+High Risk (Score >= 70),0,0.00%
+Medium Risk (Score 40-69),4,12.90%
+Low Risk (Score < 40),27,87.10%
+
+=== KEY STATISTICS ===
+Metric,Value
+Total Queries,31
+Suspicious Queries,4
+Safe Queries,27
+NXDOMAIN Count,0
+Current QPM,21
+Threat Detection Rate,12.90%
+Unique Domains Queried,5
+
+=== QUERY TYPES DISTRIBUTION ===
+Query Type,Count,Percentage
+A,14,45.16%
+AAAA,14,45.16%
+65,3,9.68%
+
+=== TOP QUERIED DOMAINS ===
+Rank,Domain,Query Count,Percentage
+1,"assets.msn.com",4,12.90%
+2,"www.bing.com",3,9.68%
+3,"edge.microsoft.com",3,9.68%
+4,"docs.google.com",3,9.68%
+5,"filedownload.csw.lenovo.com",2,6.45%
+
+=== THREAT DETECTION SUMMARY ===
+Total Threats Detected: 4
+
+Threat Type,Occurrences
+"High Entropy (4.55)",2
+"High Entropy (4.43)",2
+
+=== DETAILED DNS TRAFFIC LOGS ===
+ID,Timestamp,Source IP,Destination IP,Query Type,Domain,Status,Entropy,Risk Score,Detection Reason
+1,13:38:00,10.30.33.175,10.30.33.215,A,"assets.msn.com",Safe,2.95,0,"Normal Traffic"
+2,13:38:00,10.30.33.175,10.30.33.215,AAAA,"assets.msn.com",Safe,2.95,0,"Normal Traffic"
+3,13:38:01,10.30.33.175,10.30.33.215,A,"filedownload.csw.lenovo.com",Safe,3.6,0,"Normal Traffic"
+4,13:38:01,10.30.33.175,10.30.33.215,AAAA,"filedownload.csw.lenovo.com",Safe,3.6,0,"Normal Traffic"
+5,13:38:03,10.30.33.175,10.30.33.215,A,"v10.events.data.microsoft.com",Safe,3.84,0,"Normal Traffic"
+6,13:38:03,10.30.33.175,10.30.33.215,AAAA,"v10.events.data.microsoft.com",Safe,3.84,0,"Normal Traffic"
+7,13:38:03,10.30.33.175,10.30.33.215,A,"chifsr.lenovomm.com",Safe,3.54,0,"Normal Traffic"
+8,13:38:03,10.30.33.175,10.30.33.215,AAAA,"chifsr.lenovomm.com",Safe,3.54,0,"Normal Traffic"
+9,13:38:18,10.30.33.175,10.30.33.215,A,"fe3cr.delivery.mp.microsoft.com",Safe,3.8,0,"Normal Traffic"
+10,13:38:18,10.30.33.175,10.30.33.215,AAAA,"fe3cr.delivery.mp.microsoft.com",Safe,3.8,0,"Normal Traffic"
+11,13:38:20,10.30.33.175,10.30.33.215,A,"196583-ipv4fdsmte.gr.global.aa-rt.sharepoint.com",Suspicious,4.55,50,"High Entropy (4.55)"
+12,13:38:20,10.30.33.175,10.30.33.215,AAAA,"196583-ipv4fdsmte.gr.global.aa-rt.sharepoint.com",Suspicious,4.55,50,"High Entropy (4.55)"
+13,13:38:29,10.30.33.175,10.30.33.215,65,"www.bing.com",Safe,3.02,0,"Normal Traffic"
+14,13:38:29,10.30.33.175,10.30.33.215,AAAA,"www.bing.com",Safe,3.02,0,"Normal Traffic"
+15,13:38:29,10.30.33.175,10.30.33.215,A,"www.bing.com",Safe,3.02,0,"Normal Traffic"
+16,13:38:44,10.30.33.175,10.30.33.215,AAAA,"client.wns.windows.com",Safe,3.45,0,"Normal Traffic"
+17,13:38:44,10.30.33.175,10.30.33.215,A,"client.wns.windows.com",Safe,3.45,0,"Normal Traffic"
+18,13:38:47,10.30.33.175,10.30.33.215,65,"edge.microsoft.com",Safe,3.46,0,"Normal Traffic"
+19,13:38:47,10.30.33.175,10.30.33.215,AAAA,"edge.microsoft.com",Safe,3.46,0,"Normal Traffic"
+20,13:38:47,10.30.33.175,10.30.33.215,A,"edge.microsoft.com",Safe,3.46,0,"Normal Traffic"
+21,13:38:49,10.30.33.175,10.30.33.215,A,"mobile.events.data.microsoft.com",Safe,3.8,0,"Normal Traffic"
+22,13:38:49,10.30.33.175,10.30.33.215,AAAA,"mobile.events.data.microsoft.com",Safe,3.8,0,"Normal Traffic"
+23,13:39:00,10.30.33.175,10.30.33.215,A,"assets.msn.com",Safe,2.95,0,"Normal Traffic"
+24,13:39:00,10.30.33.175,10.30.33.215,AAAA,"assets.msn.com",Safe,2.95,0,"Normal Traffic"
+25,13:39:16,10.30.33.175,10.30.33.215,A,"196583-ipv4mte.gr.global.aa-rt.sharepoint.com",Suspicious,4.43,50,"High Entropy (4.43)"
+26,13:39:16,10.30.33.175,10.30.33.215,AAAA,"196583-ipv4mte.gr.global.aa-rt.sharepoint.com",Suspicious,4.43,50,"High Entropy (4.43)"
+27,13:39:17,10.30.33.175,10.30.33.215,65,"docs.google.com",Safe,2.97,0,"Normal Traffic"
+28,13:39:17,10.30.33.175,10.30.33.215,AAAA,"docs.google.com",Safe,2.97,0,"Normal Traffic"
+29,13:39:17,10.30.33.175,10.30.33.215,A,"docs.google.com",Safe,2.97,0,"Normal Traffic"
+30,13:39:18,10.30.33.175,10.30.33.215,A,"api.onedrive.com",Safe,3.5,0,"Normal Traffic"
+31,13:39:18,10.30.33.175,10.30.33.215,AAAA,"api.onedrive.com",Safe,3.5,0,"Normal Traffic"
+
+=== SUSPICIOUS QUERIES DETAILED ANALYSIS ===
+ID,Timestamp,Source IP,Domain,Entropy,Risk Score,Detection Reason
+11,13:38:20,10.30.33.175,"196583-ipv4fdsmte.gr.global.aa-rt.sharepoint.com",4.55,50,"High Entropy (4.55)"
+12,13:38:20,10.30.33.175,"196583-ipv4fdsmte.gr.global.aa-rt.sharepoint.com",4.55,50,"High Entropy (4.55)"
+25,13:39:16,10.30.33.175,"196583-ipv4mte.gr.global.aa-rt.sharepoint.com",4.43,50,"High Entropy (4.43)"
+26,13:39:16,10.30.33.175,"196583-ipv4mte.gr.global.aa-rt.sharepoint.com",4.43,50,"High Entropy (4.43)"
+
+=== SECURITY RECOMMENDATIONS ===
+1. Investigate 4 suspicious DNS queries immediately
+2. Review source IPs for suspicious queries
+3. Consider blocking domains with high entropy scores
+4. Monitor for DNS tunneling patterns
+5. Implement additional network segmentation if needed
+
+================================================================================
+=== END OF REPORT ===
+================================================================================
+DNScope v1.0 - DNS Tunnel Detection System
+Report Generated By: DNScope Security Platform
+Total Entries: 31
+Suspicious Entries: 4
+Analysis Date: 21/2/2026
+Analysis Time: 1:40:31 pm
+================================================================================
+
+This report is confidential and intended for authorized personnel only.
+For questions or concerns, contact your security team.

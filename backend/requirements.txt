@@ -1,0 +1,5 @@
+flask
+flask-cors
+scapy
+pandas
+numpy
